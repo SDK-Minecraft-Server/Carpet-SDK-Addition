@@ -1,10 +1,12 @@
 package com.renzaifei.carpetsdkaddition.rules;
 
 import com.renzaifei.carpetsdkaddition.CarpetSDKAdditionSettings;
+//#if MC < 260400
 import com.renzaifei.carpetsdkaddition.api.dispenser.MyFallibleItemDispenserBehavior;
+import net.minecraft.core.dispenser.DispenseItemBehavior;
+//#endif
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.item.ItemStack;
@@ -14,8 +16,12 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 
-public class dispenserCollectXp extends MyFallibleItemDispenserBehavior {
-
+public class dispenserCollectXp
+        //#if MC < 260400
+        extends MyFallibleItemDispenserBehavior
+        //#endif
+{
+    //#if MC < 260400
     public dispenserCollectXp(DispenseItemBehavior oldDispenserBehavior) {
         super(oldDispenserBehavior);
     }
@@ -27,8 +33,16 @@ public class dispenserCollectXp extends MyFallibleItemDispenserBehavior {
 
     @Override
     public ItemStack dispenseSilently(BlockSource pointer, ItemStack itemStack) {
+        ItemStack bottle = collect(pointer);
+        if (bottle.isEmpty()) return itemStack;
+        this.setSuccess(true);
+        return this.replaceItem(pointer, itemStack, bottle);
+    }
+    //#endif
+
+    public static ItemStack collect(BlockSource pointer) {
         if (!CarpetSDKAdditionSettings.dispenserCollectXp){
-            return itemStack;
+            return ItemStack.EMPTY;
         }
         BlockPos faceBlockPos = pointer.pos().relative(pointer.state().getValue(DispenserBlock.FACING));
 
@@ -44,11 +58,10 @@ public class dispenserCollectXp extends MyFallibleItemDispenserBehavior {
                     xpEntity.discard();
                 }
                 if (currentXp >= 8){
-                    setSuccess(true);
-                    return this.replaceItem(pointer,itemStack,new ItemStack(Items.EXPERIENCE_BOTTLE));
+                    return new ItemStack(Items.EXPERIENCE_BOTTLE);
                 }
             }
         }
-        return itemStack;
+        return ItemStack.EMPTY;
     }
 }

@@ -1,5 +1,6 @@
 package com.renzaifei.carpetsdkaddition.api.dispenser;
 
+//#if MC < 260400
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
@@ -66,3 +67,4 @@ public abstract class MyFallibleItemDispenserBehavior extends MyDispenserBehavio
         return this.success;
     }
 }
+//#endif

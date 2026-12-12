@@ -13,6 +13,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+//#if MC >= 260400
+//$$ import net.minecraft.server.network.ClientDebugInfo;
+//#endif
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -84,7 +87,11 @@ public abstract class EntityPlayerMPFakeMixin extends ServerPlayer {
             server.getPlayerList().placeNewPlayer(
                     new FakeClientConnection(PacketFlow.SERVERBOUND),
                     instance,
+                    //#if MC >= 260400
+                    //$$ new CommonListenerCookie(gameprofile, 0, instance.clientInformation(), false, new ClientDebugInfo())
+                    //#else
                     new CommonListenerCookie(gameprofile, 0, instance.clientInformation(), false)
+                    //#endif
             );
             //#if MC < 12102
             instance.teleportTo(worldIn, pos.x, pos.y, pos.z, (float) yaw, (float) pitch);
