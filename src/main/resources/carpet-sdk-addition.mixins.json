@@ -21,6 +21,7 @@
     "entity.TheEndGatewayBlockEntityMixin",
     "entity.ThrowableProjectileMixin",
     "entity.ZombieEntityMixin",
+    "world.DispenserBlockMixin",
     "world.RecipeManagerMixin",
     "world.ServerChunkCacheMixin"
   ],
