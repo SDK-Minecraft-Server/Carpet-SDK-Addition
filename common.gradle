@@ -139,6 +139,7 @@ processResources {
     }
 
     inputs.property "version", project.version
+    inputs.property "dispenserMixin", mcVersion >= 26_04_00
 
     filesMatching("fabric.mod.json") {
         expand([
@@ -151,8 +152,11 @@ processResources {
     }
 
     filesMatching("carpet-sdk-addition.mixins.json") {
-        filter {
-            text -> text.replace("/*JAVA_VERSION*/", "JAVA_${MIXIN_COMPATIBILITY_LEVEL.ordinal() + 1}")
+        filter { text ->
+            if (mcVersion < 26_04_00 && text.contains('"world.DispenserBlockMixin"')) {
+                return null
+            }
+            return text.replace("/*JAVA_VERSION*/", "JAVA_${MIXIN_COMPATIBILITY_LEVEL.ordinal() + 1}")
         }
     }
 }
