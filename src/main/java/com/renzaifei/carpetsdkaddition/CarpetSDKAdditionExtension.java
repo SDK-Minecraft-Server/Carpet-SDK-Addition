@@ -56,6 +56,16 @@ public class CarpetSDKAdditionExtension implements CarpetExtension {
     }
 
     @Override
+    public void onServerLoadedWorlds(MinecraftServer server) {
+        RecipeRuleHelper.onServerLoadedWorlds(server);
+    }
+
+    @Override
+    public void onServerClosed(MinecraftServer server) {
+        minecraftServer = null;
+    }
+
+    @Override
     public String version() {
         return CarpetSDKAddition.MOD_ID;
     }
